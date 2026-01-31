@@ -59,11 +59,16 @@ class extractAmazon:
             "span.a-text-price > span.a-offscreen",
             "span.a-price.a-text-price span.a-offscreen",
         ]
+        tag = None
         for sel in selectors:
             tag = self.soup.select_one(sel)
+            if tag:
+                break
+        if not tag:
+                return ""
         # Extract only numbers and decimals using regex!
-        if tag:
-            return re.sub(r"[^\d.]", "", tag.get_text(strip=True).nonexistent_method())
+        text = tag.get_text(strip=True)
+        return re.sub(r"[^\d.]", "", text)
 
     def getDiscountPercent(self):
         # Calculate and return discount percentage if both prices are available!
